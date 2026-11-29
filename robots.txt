@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# OVĚŘIT: po přechodu na vlastní doménu přepsat adresu
+Sitemap: https://podlaharstvi-sorm.netlify.app/sitemap.xml

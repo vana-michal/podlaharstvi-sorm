@@ -5,7 +5,7 @@ Reference před a po: při scrollu se fotka připne a přejede přes ni kulatý 
 ## Jak funguje
 
 - Dvě fotky stejného záběru přes sebe; fotka „po“ je oříznutá `clip-path` zleva podle průběhu `--p` (0–1).
-- **Připnutí.** Každá reference je v kontejneru `.sp-ba-pin`, který je o dráhu odkrytí vyšší než okno (`--ba-distance`, výchozí 120svh). Uvnitř je rám `.sp-ba-pin__frame` s `position: sticky`, vysoký jako okno, a v něm svisle vycentrovaná fotka i s popiskem. Stránka se tím zdánlivě zastaví: scroll běží dál, fotka stojí a stěrka ji odkrývá.
+- **Připnutí.** Každá reference je v kontejneru `.sp-ba-pin`, který je o dráhu odkrytí vyšší než okno (`--ba-distance`, výchozí 120svh, web v `site.css` 90svh). Uvnitř je rám `.sp-ba-pin__frame` s `position: sticky`, vysoký jako okno, a v něm svisle vycentrovaná fotka i s popiskem. Stránka se tím zdánlivě zastaví: scroll běží dál, fotka stojí a stěrka ji odkrývá.
 - Průběh `--p` je podíl odscrollované dráhy kontejneru: 0 na začátku připnutí, 1 na jeho konci. Na konci je fotka „po“ odkrytá celá a odznak zmizí; potom se rám odepne a stránka pokračuje. Při scrollu zpět se vše obrátí.
 - Scroll se nikdy neblokuje: žádné `preventDefault` na wheel nebo touch, žádné `overflow: hidden` na `body`. Šipky, mezerník, Page Down i kotvy fungují jako jinde na stránce.
 - Hodnota se vyhlazuje (20 % na snímek), takže pohyb působí jako tah stěrkou, ne skok. Počítá se v `requestAnimationFrame`, posluchače scrollu jsou `passive`; dráha se přepočítá při `resize`, `orientationchange` a změně velikosti kontejneru.
