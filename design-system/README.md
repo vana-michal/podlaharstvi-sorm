@@ -32,10 +32,10 @@ Náhledy obsahují zástupné údaje. Žádný z nich nesmí na web, dokud ho kl
 
 ## Barvy
 
-Paleta „stěrka a metr“: bílá, šeď nivelační stěrky, grafit tužky a žlutá svinovacího metru. Dva motivy: **Den** (výchozí) a **Noc** (podle nastavení systému). Hodnoty se nikdy nepíšou natvrdo, vždy přes tokeny.
+Paleta „stěrka a metr“: bílá, šeď nivelační stěrky, grafit tužky a žlutá svinovacího metru. Všechny šedé mají stejný chladný odstín (do modra, jako grafit), žádné teplé béžové. Dva motivy: **Den** (výchozí) a **Noc** (podle nastavení systému); v Noci je žlutá ztlumená a méně sytá. Hodnoty se nikdy nepíšou natvrdo, vždy přes tokeny.
 
 - Pozadí stránky `surface`; karty, formulář a deska kresby `surface-raised`; střídavé sekce (Recenze, Kontakt) `surface-sunk`.
-- Text `ink`, doprovodný text `ink-muted`; obojí čitelné na všech plochách i na `accent-soft` v obou motivech (min. 5 : 1).
+- Text `ink` (včetně úvodních odstavců `lead` a popisů služeb), doprovodný text `ink-muted`; obojí čitelné na všech plochách i na `accent-soft` v obou motivech (min. 5 : 1).
 - Žlutou `accent` nikdy jako text ani linku na světlé ploše (1,6 : 1). Barevný text a odkazy `accent-ink` (tmavá okrová), text na výplni `accent` vždy `on-accent` (grafit). Hover hlavního tlačítka `accent-hover`.
 - Vybraná karta služby má podklad `accent-soft` a grafitový dvojitý rámeček.
 - Linky `line` (dekor), okraje polí a vedlejších tlačítek `line-strong` (min. 3 : 1).
@@ -44,10 +44,10 @@ Paleta „stěrka a metr“: bílá, šeď nivelační stěrky, grafit tužky a 
 
 ## Typografie
 
-- Jediné písmo je **Archivo** (Google Fonts, variabilní šířka i váha). Nadpisy `display` a `h2` sázej se šířkou 108–112 % (`font-stretch`), aby působily pevně; text v normální šířce.
+- Jediné písmo je **Archivo** (variabilní šířka i váha). Nadpisy `display` a `h2` sázej se šířkou 108–112 % (`font-stretch`), aby působily pevně; text v normální šířce.
 - Štítky `label` jsou Archivo 600 v užším řezu (88 %), běžnou velikostí písmen, bez prostrkání. Parametry `measure` mají tabulkové číslice.
 - Stupnice: `display` 64/60, `h2` 40/44, `h3` 22/28, `lead` 20/30, `body` 17/27, `small` 15/22, `button` 16/20. Na mobilu `display-mobile` 40/42 a `h2` 30/34.
-- Písmo má českou diakritiku (latin-ext). Načítá se v `components/bundle.css`.
+- Písmo má českou diakritiku (latin-ext). Web ho hostuje sám (`fonts/`, `css/fonts.css`); galerie kitu ho načítá z Google Fonts v `components/bundle.css`.
 
 ## Rozvržení
 
@@ -76,7 +76,7 @@ Paleta „stěrka a metr“: bílá, šeď nivelační stěrky, grafit tužky a 
 
 - Přechody stavů: 700 ms, křivka `cubic-bezier(0.32, 0.72, 0, 1)`; hover barev 160 ms.
 - Hairline kresba: pružiny a přechody z knihovny `components/lib/hairline.js`, odstup 45 ms mezi vzorky.
-- Před/po: každá reference se při scrollu připne (`position: sticky`) a stěrka ji během dráhy odkrytí (výchozí 120svh) odkryje celou; teprve potom se rám odepne a stránka pokračuje. Při scrollu zpět se proces obrátí. Hrana se vyhlazuje, scroll se nikdy neblokuje (žádné `preventDefault` ani `overflow: hidden`), klávesnice i kotvy fungují normálně.
+- Před/po: každá reference se při scrollu připne (`position: sticky`) a stěrka ji během dráhy odkrytí (výchozí 120svh, na webu 90svh) odkryje celou; teprve potom se rám odepne a stránka pokračuje. Při scrollu zpět se proces obrátí. Hrana se vyhlazuje, scroll se nikdy neblokuje (žádné `preventDefault` ani `overflow: hidden`), klávesnice i kotvy fungují normálně.
 - `prefers-reduced-motion`: všechno doskočí okamžitě, před/po se nepřipíná a ovládá se posuvníkem.
 - Žádné animace při načtení stránky, parallax ani vyjíždění textů.
 

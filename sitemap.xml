@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OVĚŘIT: po přechodu na vlastní doménu přepsat adresy -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://podlaharstvi-sorm.netlify.app/</loc>
+  </url>
+  <url>
+    <loc>https://podlaharstvi-sorm.netlify.app/zasady-ochrany-osobnich-udaju.html</loc>
+  </url>
+</urlset>

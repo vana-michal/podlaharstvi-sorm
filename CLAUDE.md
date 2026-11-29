@@ -15,10 +15,10 @@ Když se texty v `obsah/texty-webu.md` liší od náhledů komponent nebo od pra
 ## Technika
 
 - Čisté HTML, CSS a JS bez frameworku a bez build kroku, dokud o něm nerozhodneme jinak.
-- Struktura: `index.html`, `css/` (tokens.css, bundle.css, případně site.css), `js/` (hairline.js, skripty komponent), `img/`, `zasady-ochrany-osobnich-udaju.html`.
+- Struktura: `index.html`, `css/` (fonts.css, tokens.css, bundle.css, případně site.css), `fonts/`, `js/` (hairline.js, skripty komponent), `img/`, `zasady-ochrany-osobnich-udaju.html`, `robots.txt`, `sitemap.xml`.
 - Styly komponent ber z `bundle.css` beze změn; úpravy pro web dávej do `css/site.css`.
 - Barvy, mezery a rádiusy jen přes CSS proměnné z tokenů, nikdy natvrdo.
-- Písmo Archivo z Google Fonts (import je v `bundle.css`).
+- Písmo Archivo hostované na webu: soubory v `fonts/` (latin a latin-ext, variabilní šířka i váha, licence OFL), `@font-face` v `css/fonts.css`, přednačtení v `<head>`. `css/bundle.css` se od `design-system/components/bundle.css` liší jen tím, že nemá import z Google Fonts; galerie kitu ho dál používá.
 - Motiv Den je výchozí, Noc podle nastavení systému (`prefers-color-scheme`), řeší to `tokens.css`.
 - Ikony vkládej jako inline SVG se `stroke="currentColor"` (podoby jsou v náhledech komponent).
 - Lokální náhled: `python3 -m http.server 8000` ve složce webu.

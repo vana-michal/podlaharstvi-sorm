@@ -9,6 +9,17 @@ html { scroll-padding-top: var(--sp-header-h); }
   padding-inline: max(var(--space-8), calc((100% - var(--container)) / 2 + var(--space-8)));
 }
 
+/* ---------- Text ---------- */
+/* Úvodní odstavce a popisy služeb jsou hlavní text, proto ink. Šedá ink-muted zůstává pro doprovodné údaje. */
+.sp-lead,
+.sp-service .sp-body { color: var(--ink); }
+
+/* ---------- Formulář a štítky: vnitřní odsazení na 4px mřížce ---------- */
+.sp-input { padding-inline: var(--space-4); }
+.sp-suffix .sp-input { padding-right: var(--space-12); }
+.sp-suffix span { right: var(--space-4); }
+.sp-extras span { padding: var(--space-2) var(--space-3); }
+
 /* ---------- Sekce ---------- */
 .site-section { padding: var(--space-24) var(--space-8); }
 .site-section--sunk { background: var(--surface-sunk); }
@@ -18,9 +29,9 @@ html { scroll-padding-top: var(--sp-header-h); }
 .site-section .sp-section-head { margin-bottom: var(--space-12); }
 
 /* Služby: na desktopu se připnou jako reference a scroll postupně otevře vinyl, PVC a koberec.
-   Dráha 150svh = 50svh na každý vzorek. Pod 720 px a při omezeném pohybu bez připnutí. */
+   Dráha 90svh = 30svh na každý vzorek, ať se nescrolluje přes prázdná místa. Pod 720 px a při omezeném pohybu bez připnutí. */
 @media (prefers-reduced-motion: no-preference) and (min-width: 721px) {
-  .site-floors-pin { --pin-top: var(--sp-header-h); position: relative; height: calc(100svh - var(--pin-top) + 150svh); }
+  .site-floors-pin { --pin-top: var(--sp-header-h); position: relative; height: calc(100svh - var(--pin-top) + 90svh); }
   .site-floors-pin__frame {
     position: sticky; top: var(--pin-top); min-height: calc(100svh - var(--pin-top));
     display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-6);
@@ -33,7 +44,8 @@ html { scroll-padding-top: var(--sp-header-h); }
 /* Reference: každá se připne zvlášť, proto pod sebou; při omezeném pohybu mřížka 2 sloupce */
 .site-refs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-12) var(--space-8); }
 .site-refs .sp-ba { margin: 0; }
-.sp-ba-pin { --ba-top: var(--sp-header-h); }
+/* dráha odkrytí jedné reference: 90svh místo výchozích 120svh z bundle.css */
+.sp-ba-pin { --ba-top: var(--sp-header-h); --ba-distance: 90svh; }
 @media (prefers-reduced-motion: no-preference) {
   .site-refs { grid-template-columns: 1fr; gap: 0; }
 }
